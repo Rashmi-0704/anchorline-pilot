@@ -224,3 +224,66 @@ def test_report_on_quiet_day():
                       "decision": "skipped", "why": "Signal score 0.40 is below the bar of 0.60"}]
     subject, text, _ = report.build(st, "2026-12-15")
     assert "quiet day" in subject and "WHY NO NEW TRADES" in text
+
+
+# ---------------------------------------------------------------- free readers
+from engine.rules_brain import RulesBrain  # noqa: E402
+from engine import gemini_brain  # noqa: E402
+
+
+def _item(i, head, syms=("ABC",)):
+    return {"id": f"n{i}", "symbols": list(syms), "headline": head, "summary": "", "published_at": "2026-12-15T15:00:00Z",
+            "source_label": "x"}
+
+
+def test_rules_reader_classifies():
+    b = RulesBrain(store.new_state())
+    v = {x["id"]: x for x in b.judge_news([
+        _item(1, "Acme agrees to be acquired by Globex for $42 per share in cash"),
+        _item(2, "Acme raises full-year guidance after strong quarter"),
+        _item(3, "Acme announces proposed public offering of common stock"),
+        _item(4, "Acme to present at investor conference")], {}, [])}
+    assert v["n1"]["direction"] == "up" and v["n1"]["strength"] >= 0.8 and v["n1"]["event_type"] == "acquisition_target"
+    assert v["n2"]["event_type"] == "guidance_raise"
+    assert v["n3"]["direction"] == "down"
+    assert v["n4"]["direction"] == "none"
+
+
+def test_rules_reader_emails():
+    b = RulesBrain(store.new_state())
+    ch = b.read_email("Change", "From now on no single stock above 5% and at most 3 new trades per day. Do not trade TSLA.", R)
+    assert ch["kind"] == "rule_change" and ch["max_position_pct"] == 5 and ch["max_new_trades_per_day"] == 3
+    assert "TSLA" in ch["block_tickers"]
+    assert b.read_email("", "Please pause trading", R)["kind"] == "pause"
+    new, notes = risk.apply_email_change(R, ch)
+    assert new["max_position_pct"] == 5 and notes
+
+
+def test_gemini_falls_back_when_down(monkeypatch):
+    class Boom:
+        status_code = 503
+    monkeypatch.setattr(gemini_brain.requests, "post", lambda *a, **k: Boom())
+    monkeypatch.setattr(gemini_brain.time, "sleep", lambda s: None)
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    st = store.new_state()
+    b = gemini_brain.GeminiBrain(st)
+    v = b.judge_news([_item(1, "Acme beats estimates and raises outlook")], {}, [])
+    assert len(v) == 1 and v[0]["direction"] == "up"            # keyword rules took over
+    assert b.read_email("x", "PAUSE trading", R)["kind"] == "pause"
+
+
+def test_gemini_parses_reply(monkeypatch):
+    import json as _j
+
+    class Ok:
+        status_code = 200
+        def json(self):
+            return {"candidates": [{"content": {"parts": [{"text": _j.dumps({"verdicts": [
+                {"id": "n1", "ticker": "ABC", "event_type": "major_contract", "direction": "up", "strength": 0.9,
+                 "reason": "Big contract.", "evidence": "wins $2B contract"}]})}]}}],
+                    "usageMetadata": {"promptTokenCount": 100, "candidatesTokenCount": 50}}
+    monkeypatch.setattr(gemini_brain.requests, "post", lambda *a, **k: Ok())
+    st = store.new_state()
+    v = gemini_brain.GeminiBrain(st).judge_news([_item(1, "ABC wins $2B contract")], {}, [])
+    assert v[0]["event_type"] == "major_contract" and v[0]["strength"] == 0.9
+    assert list(st["costs"].values())[0]["calls"] == 1

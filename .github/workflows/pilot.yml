@@ -32,6 +32,7 @@ jobs:
           ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
           ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PILOT_EMAIL: ${{ secrets.PILOT_EMAIL }}
           PILOT_EMAIL_APP_PASSWORD: ${{ secrets.PILOT_EMAIL_APP_PASSWORD }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}

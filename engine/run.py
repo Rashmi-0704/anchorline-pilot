@@ -49,8 +49,16 @@ class Run:
 
     def get_brain(self):
         if self.brain is None:
-            from .brain import Brain
-            self.brain = Brain(self.state)
+            if config.env("ANTHROPIC_API_KEY"):
+                from .brain import Brain
+                self.brain = Brain(self.state)
+                self.brain.model = config.ANTHROPIC_MODEL
+            elif config.env("GEMINI_API_KEY"):
+                from .gemini_brain import GeminiBrain
+                self.brain = GeminiBrain(self.state)
+            else:
+                from .rules_brain import RulesBrain
+                self.brain = RulesBrain(self.state)
         return self.brain
 
     @property
@@ -506,7 +514,8 @@ class Run:
         self.stage("report", self.maybe_report)
         m = self.state["meta"]
         m.update(mode="live", last_run=clock.iso(self.now), market_open=self.market_open,
-                 last_run_status="ok" if not self.errors else "degraded", model=config.ANTHROPIC_MODEL,
+                 last_run_status="ok" if not self.errors else "degraded",
+                 model=getattr(self.get_brain(), "model", "unknown"),
                  halted=bool(self.state.get("halted")), paused=self.rules["paused"])
         m["run_log"].append({"t": clock.iso(self.now), "status": m["last_run_status"],
                              "notes": self.notes[-12:], "errors": self.errors})
