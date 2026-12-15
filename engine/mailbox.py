@@ -10,7 +10,10 @@ from . import clock, config
 
 
 def enabled() -> bool:
-    return bool(config.PILOT_EMAIL and config.PILOT_EMAIL_APP_PASSWORD)
+    """Email is off until a real address and app password are set ('none' or blank = off)."""
+    addr = (config.PILOT_EMAIL or "").strip().lower()
+    pwd = (config.PILOT_EMAIL_APP_PASSWORD or "").strip().lower()
+    return "@" in addr and pwd not in ("", "none", "na", "skip")
 
 
 def _body_text(msg: email.message.Message) -> str:
