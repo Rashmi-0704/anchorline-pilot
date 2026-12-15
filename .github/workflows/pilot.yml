@@ -1,0 +1,50 @@
+# Runs the pilot on GitHub's servers: nobody needs to be awake.
+# December is US winter time (EST = UTC-5): 13:00-21:45 UTC = 8:00 am-4:45 pm New York
+# = 6:30 pm-3:15 am India. Outside those hours it still checks email once an hour.
+name: pilot
+
+on:
+  schedule:
+    - cron: "*/15 13-21 * * 1-5"
+    - cron: "7 0-12,22,23 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pilot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run one pilot cycle
+        env:
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PILOT_EMAIL: ${{ secrets.PILOT_EMAIL }}
+          PILOT_EMAIL_APP_PASSWORD: ${{ secrets.PILOT_EMAIL_APP_PASSWORD }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          KARTHIK_EMAIL: ${{ vars.KARTHIK_EMAIL || 'squad_1@pg27.mesaschool.co' }}
+          DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+        run: python -m engine.run
+      - name: Save state to the repo (the audit trail)
+        if: always()
+        run: |
+          git config user.name "anchorline-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -q -m "pilot run $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1

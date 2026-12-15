@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anchorline Capital · News-driven paper-trading pilot</title>
+<meta name="description" content="Live dashboard for Anchorline Capital's autonomous, news-driven paper-trading pilot.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2317463a'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='white'>⚓</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#overview"><span class="mark">⚓</span><span>Anchorline Capital<small>News-driven paper-trading pilot</small></span></a>
+    <div class="status" id="status"></div>
+    <nav class="views" aria-label="Choose a view">
+      <a href="#overview" data-view="overview">Overview</a>
+      <a href="#karthik" data-view="karthik">Investment desk</a>
+      <a href="#family" data-view="family">Family view</a>
+      <a href="#how" data-view="how">How it works</a>
+    </nav>
+  </div>
+</header>
+<div id="banner"></div>
+
+<main>
+  <!-- ======================= OVERVIEW (Mr Anand) ======================= -->
+  <section class="view" id="view-overview">
+    <div class="eyebrow">For Mr Anand · Owner</div>
+    <h1 id="ov-headline">Loading…</h1>
+    <p class="lede" id="ov-lede"></p>
+    <div class="grid g4" id="ov-stats"></div>
+    <div class="grid g-side section">
+      <div class="card">
+        <div class="card-head"><div><h2>Are we beating the market?</h2><div class="small muted">Portfolio value vs. the same $100,000 put in the S&amp;P 500 (SPY) at the start.</div></div><div class="legend" id="ov-legend"></div></div>
+        <div class="chart" id="ov-chart"></div>
+        <details class="section"><summary>Show as a table</summary><div class="table-wrap" id="ov-chart-table"></div></details>
+      </div>
+      <div class="card">
+        <h2>Are the safety rules being kept?</h2>
+        <p class="small muted" style="margin-top:0">Checked automatically every 15 minutes.</p>
+        <ul class="checks" id="ov-checks"></ul>
+      </div>
+    </div>
+    <div class="grid g3 section">
+      <a class="card persona" href="#karthik"><div class="who">Karthik · Investment head</div><div class="q">"Why was each trade made?"</div><div class="small muted">Every trade, its reason and news, the rules, emails and daily running cost.</div></a>
+      <a class="card persona" href="#family"><div class="who">Family point of contact</div><div class="q">"How is our money doing?"</div><div class="small muted">Your family's share of the portfolio, in plain numbers.</div></a>
+      <a class="card persona" href="#how"><div class="who">Anyone</div><div class="q">"How does it decide?"</div><div class="small muted">The six steps from a news story to a trade, and the brakes.</div></a>
+    </div>
+  </section>
+
+  <!-- ======================= KARTHIK ======================= -->
+  <section class="view" id="view-karthik">
+    <div class="eyebrow">For Karthik · Investment head</div>
+    <h1 id="k-headline">Investment desk</h1>
+    <p class="lede" id="k-lede"></p>
+    <div class="grid g4" id="k-stats"></div>
+    <div class="subnav section" id="k-subnav">
+      <button data-pane="trades" class="on">Trades</button>
+      <button data-pane="positions">Holding now</button>
+      <button data-pane="signals">News read</button>
+      <button data-pane="rules">Rules &amp; emails</button>
+      <button data-pane="learning">Source trust</button>
+      <button data-pane="costs">Running cost</button>
+      <button data-pane="reports">Daily reports</button>
+      <button data-pane="health">System health</button>
+    </div>
+
+    <div class="pane on" id="pane-trades">
+      <div class="card">
+        <div class="card-head"><div><h2>Every trade</h2><div class="small muted">Click a row to see why it was made, the news behind it, and how it ended.</div></div>
+          <div class="seg" id="trade-filter"><button data-f="all" class="on">All</button><button data-f="open">Open</button><button data-f="closed">Closed</button><button data-f="cancelled">Not filled</button></div></div>
+        <div class="table-wrap" id="k-trades"></div>
+      </div>
+    </div>
+    <div class="pane" id="pane-positions"><div class="card"><div class="card-head"><div><h2>Holding now</h2><div class="small muted">Each position has a broker-side stop-loss and profit target, and a hard sell-by date.</div></div></div><div class="table-wrap" id="k-positions"></div><div class="section" id="k-limits"></div></div></div>
+    <div class="pane" id="pane-signals">
+      <div class="card">
+        <div class="card-head"><div><h2>News the system read</h2><div class="small muted">Everything that reached the AI reader, and what was decided. Skips are as important as trades.</div></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><div class="seg" id="sig-filter"><button data-f="all" class="on">All</button><button data-f="traded">Traded</button><button data-f="skipped">Skipped</button></div><input type="search" id="sig-search" placeholder="Search ticker or headline"></div></div>
+        <div class="table-wrap" id="k-signals"></div>
+      </div>
+    </div>
+    <div class="pane" id="pane-rules">
+      <div class="grid g2">
+        <div class="card"><h2>Rules in force</h2><p class="small muted" style="margin-top:0" id="k-rules-ver"></p><div id="k-rules"></div></div>
+        <div class="card"><h2>Rule changes</h2><p class="small muted" style="margin-top:0">Karthik can change rules by email. Changes apply from the next run (within ~15 minutes).</p><div id="k-rule-history"></div></div>
+      </div>
+      <div class="card section"><h2>Inbox</h2><p class="small muted" style="margin-top:0">Every email the system received and what it did. Only Karthik's address, with passing email authentication, can change the rules.</p><div class="table-wrap" id="k-inbox"></div></div>
+    </div>
+    <div class="pane" id="pane-learning"><div class="card"><h2>How much the system trusts each news source</h2><p class="small muted" style="margin-top:0">After every closed trade, the source that triggered it gains trust on a win and loses trust on a loss. Trust scales every new signal's score: 0.50 is neutral (×1.0), 0.70 boosts it to ×1.2, 0.30 cuts it to ×0.8.</p><div class="table-wrap" id="k-trust"></div></div></div>
+    <div class="pane" id="pane-costs"><div class="card"><h2>Cost of running the system each day</h2><p class="small muted" style="margin-top:0">AI usage is the only real cost. GitHub Actions (scheduler), the Alpaca paper account, SEC data and Gmail are free.</p><div class="table-wrap" id="k-costs"></div></div></div>
+    <div class="pane" id="pane-reports"><div class="card"><h2>Daily reports sent to Karthik</h2><p class="small muted" style="margin-top:0">Sent each evening around 6:30 pm IST, before the US market opens. Quiet days get a report too.</p><div id="k-reports"></div></div></div>
+    <div class="pane" id="pane-health"><div class="card"><h2>System health</h2><div id="k-health"></div></div></div>
+  </section>
+
+  <!-- ======================= FAMILY ======================= -->
+  <section class="view" id="view-family">
+    <div class="eyebrow">For a family's point of contact</div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 6px">
+      <h1 id="f-headline" style="margin:0">Your family's share</h1>
+      <select id="f-select" aria-label="Choose family"></select>
+    </div>
+    <p class="lede" id="f-lede"></p>
+    <div class="grid g3" id="f-stats"></div>
+    <div class="grid g-side section">
+      <div class="card"><div class="card-head"><div><h2>Your share's value over the pilot</h2><div class="small muted" id="f-chart-sub"></div></div></div><div class="chart" id="f-chart"></div></div>
+      <div class="card"><h2>Is our money safe?</h2><ul class="checks" id="f-checks"></ul></div>
+    </div>
+    <div class="card section"><h2>What your share is invested in right now</h2><p class="small muted" style="margin-top:0">Your family owns the same slice of every holding. The rest is kept as cash.</p><div class="table-wrap" id="f-holdings"></div></div>
+    <div class="card section"><h2>Recent results</h2><p class="small muted" style="margin-top:0">Finished trades and what they meant for your family.</p><div class="table-wrap" id="f-results"></div></div>
+  </section>
+
+  <!-- ======================= HOW ======================= -->
+  <section class="view" id="view-how">
+    <div class="eyebrow">How it works</div>
+    <h1>From a news story to a trade, with the brakes on</h1>
+    <p class="lede">The system runs on its own every 15 minutes during US market hours (about 8 pm to 2:30 am in India). Nobody needs to press a button. The AI only <em>reads</em>; plain code with fixed rules decides and places orders.</p>
+    <div class="grid g2">
+      <div class="card"><h2>The six steps</h2><ol class="steps" style="margin-top:14px">
+        <li><b>Collect news.</b> Company news (Benzinga via Alpaca) and SEC 8-K filings, including the press release attached to each filing.</li>
+        <li><b>Filter.</b> Drop repeats, market chatter ("stocks moving today"), penny stocks and thinly traded names.</li>
+        <li><b>Read.</b> Claude reads each item and returns: which stock, what kind of event, good or bad, how strong, a plain-English reason and an exact quote.</li>
+        <li><b>Score.</b> Strength × source trust × freshness × "is it already priced in?". Only scores above the bar (0.60) can trade.</li>
+        <li><b>Check the rules.</b> Size limits, cash floor, daily limits, Karthik's latest instructions. Any failed check means no trade, with the reason recorded.</li>
+        <li><b>Trade and protect.</b> A limit order with a built-in stop-loss and profit target. Every position is sold by its sell-by date at the latest.</li>
+      </ol></div>
+      <div class="card"><h2>The brakes</h2><ul class="checks" id="how-brakes"></ul></div>
+    </div>
+    <div class="grid g2 section">
+      <div class="card"><h2>It learns which sources to trust</h2><p class="muted">Every closed trade updates a win/loss tally for its source and event type (for example "SEC filing: earnings beat"). Sources that keep leading it wrong lose influence, so their news must be stronger before it trades.</p></div>
+      <div class="card"><h2>It listens to Karthik</h2><p class="muted">Emails from Karthik's address are read every run. A change ("no stock above 5%", "avoid banks", "stop trading") is applied within about 15 minutes, confirmed by reply, and shown in the Rules tab. Emails from anyone else are logged and ignored. STOP, PAUSE and RESUME work even if the AI is down.</p></div>
+    </div>
+    <p class="footer">Paper trading only: prices are real, the money is not. This is a learning exercise, not investment advice.</p>
+  </section>
+  <p class="footer" id="footer"></p>
+</main>
+<div class="tooltip" id="tooltip"></div>
+<script src="app.js"></script>
+</body>
+</html>
