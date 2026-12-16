@@ -2,7 +2,9 @@
 (() => {
   "use strict";
   const params = new URLSearchParams(location.search);
-  const DATA_URL = params.get("data") || "data/state.json";
+  // Off GitHub Pages (e.g. Vercel), read the live file the bot commits every 15 minutes.
+  const LIVE_URL = "https://raw.githubusercontent.com/Rashmi-0704/anchorline-pilot/main/data/state.json";
+  const DATA_URL = params.get("data") || (location.hostname.endsWith("github.io") || location.hostname === "localhost" || location.hostname === "127.0.0.1" ? "data/state.json" : LIVE_URL);
   let S = null;
   const ui = { tradeFilter: "all", sigFilter: "all", sigSearch: "", openTrade: null, family: localStorage.getItem("al-family") || "F07" };
 
