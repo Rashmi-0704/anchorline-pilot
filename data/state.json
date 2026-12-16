@@ -1,11 +1,19 @@
 {
  "meta": {
   "mode": "live",
-  "last_run": "2026-12-16T04:41:05Z",
+  "last_run": "2026-12-16T05:00:35Z",
   "last_run_status": "ok",
   "run_log": [
    {
     "t": "2026-12-16T04:41:05Z",
+    "status": "ok",
+    "notes": [
+     "entries: skipped (market closed)"
+    ],
+    "errors": []
+   },
+   {
+    "t": "2026-12-16T05:00:35Z",
     "status": "ok",
     "notes": [
      "entries: skipped (market closed)"
@@ -28,7 +36,7 @@
   "last_equity": 100000.0,
   "start_equity": 100000.0,
   "buying_power": 200000.0,
-  "updated": "2026-12-16T04:41:05Z"
+  "updated": "2026-12-16T05:00:35Z"
  },
  "equity_history": [
   {
