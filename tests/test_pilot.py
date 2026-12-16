@@ -49,7 +49,7 @@ def _ctx(**kw):
     ({"direction": "down"}, {}, "only buys"),
     ({"score": 0.5}, {}, "below the bar"),
     ({}, {"held": {"ABC"}}, "Already holding"),
-    ({}, {"entries_today": 6}, "Daily limit"),
+    ({}, {"entries_today": R["max_new_trades_per_day"]}, "Daily limit"),
     ({"price": 3.0}, {}, "Price below"),
     ({"pricedin": 0.0}, {}, "too late"),
     ({}, {"day_change_pct": -2.5}, "no new buys"),

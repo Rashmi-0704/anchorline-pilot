@@ -61,7 +61,7 @@ DEFAULT_RULES = {
     "max_hold_days": 3,            # trading days, entry day counts as day 1
     "stop_loss_pct": 4.0,          # broker-side stop on every position
     "take_profit_pct": 8.0,        # broker-side take-profit on every position
-    "max_new_trades_per_day": 6,
+    "max_new_trades_per_day": 8,
     "min_score": 0.60,             # signal quality needed to trade
     "min_score_floor": 0.52,       # how far pacing may relax it, never lower
     "daily_loss_stop_pct": 2.0,    # no new entries after the portfolio is down this much today

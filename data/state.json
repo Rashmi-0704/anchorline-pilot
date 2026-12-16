@@ -52,7 +52,7 @@
   "max_hold_days": 3,
   "stop_loss_pct": 4.0,
   "take_profit_pct": 8.0,
-  "max_new_trades_per_day": 6,
+  "max_new_trades_per_day": 8,
   "min_score": 0.6,
   "min_score_floor": 0.52,
   "daily_loss_stop_pct": 2.0,
@@ -65,7 +65,7 @@
   "paused": false,
   "extra_instructions": []
  },
- "rules_version": 1,
+ "rules_version": 2,
  "rules_history": [
   {
    "t": null,
@@ -73,6 +73,17 @@
    "source": "system",
    "summary": "Starting rules",
    "changes": {}
+  },
+  {
+   "t": "2026-12-16T04:55:00Z",
+   "t_et": "2026-12-15T23:55-05:00",
+   "version": 2,
+   "source": "system (setup)",
+   "subject": "",
+   "summary": "New trades per day: 6 -> 8 (pilot went live on 16 Dec; 3 sessions left, so 6/day could not reach the 20 trades required)",
+   "changes": [
+    "New trades per day: 6 -> 8"
+   ]
   }
  ],
  "trust": {},
