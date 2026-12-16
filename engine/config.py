@@ -31,7 +31,7 @@ PRICE_OUT_PER_M = float(env("PRICE_OUT_PER_M", "20.0"))
 DAILY_AI_BUDGET_USD = float(env("DAILY_AI_BUDGET_USD", "4.0"))
 
 PILOT_EMAIL = env("PILOT_EMAIL")              # the Gmail address the system sends from and reads
-PILOT_EMAIL_APP_PASSWORD = env("PILOT_EMAIL_APP_PASSWORD")
+PILOT_EMAIL_APP_PASSWORD = (env("PILOT_EMAIL_APP_PASSWORD") or "").replace(" ", "") or None  # Google shows it with spaces
 KARTHIK_EMAIL = (env("KARTHIK_EMAIL", "squad_1@pg27.mesaschool.co") or "").lower()
 REPORT_TO = env("REPORT_TO", KARTHIK_EMAIL)
 
