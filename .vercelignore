@@ -1,0 +1,7 @@
+engine
+tests
+.github
+requirements.txt
+*.py
+.env*
+.cache
