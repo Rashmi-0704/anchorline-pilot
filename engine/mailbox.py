@@ -40,19 +40,20 @@ def _strip_quoted(text: str) -> str:
     return "\n".join(out).strip()
 
 
-def fetch_new(processed: set[str], since_date: str) -> list[dict]:
+def fetch_new(processed: set[str], since_date: str, key=lambda mid: mid) -> list[dict]:
     """New messages in INBOX since since_date (YYYY-MM-DD) whose Message-ID we have not handled."""
     since = clock.parse_ts(since_date + "T00:00:00Z").strftime("%d-%b-%Y")
     out = []
     with imaplib.IMAP4_SSL("imap.gmail.com", 993) as im:
         im.login(config.PILOT_EMAIL, config.PILOT_EMAIL_APP_PASSWORD)
         im.select("INBOX", readonly=True)
-        typ, data = im.search(None, "SINCE", since)
+        # Only messages from Karthik are ever downloaded; the rest of the inbox is never read.
+        typ, data = im.search(None, "SINCE", since, "FROM", f'"{config.KARTHIK_EMAIL}"')
         for num in (data[0].split() if data and data[0] else [])[-100:]:
             typ, msg_data = im.fetch(num, "(BODY.PEEK[])")
             msg = email.message_from_bytes(msg_data[0][1])
             mid = (msg.get("Message-ID") or f"no-id-{num.decode()}").strip()
-            if mid in processed:
+            if key(mid) in processed:
                 continue
             sender = parseaddr(msg.get("From", ""))[1].lower()
             if sender == (config.PILOT_EMAIL or "").lower():

@@ -86,7 +86,7 @@
         <div class="card"><h2>Rules in force</h2><p class="small muted" style="margin-top:0" id="k-rules-ver"></p><div id="k-rules"></div></div>
         <div class="card"><h2>Rule changes</h2><p class="small muted" style="margin-top:0">Karthik can change rules by email. Changes apply from the next run (within ~15 minutes).</p><div id="k-rule-history"></div></div>
       </div>
-      <div class="card section"><h2>Inbox</h2><p class="small muted" style="margin-top:0">Every email the system received and what it did. Only Karthik's address, with passing email authentication, can change the rules.</p><div class="table-wrap" id="k-inbox"></div></div>
+      <div class="card section"><h2>Inbox</h2><p class="small muted" style="margin-top:0">Every email from Karthik's address and what the system did. Only that address, with passing email authentication, can change the rules. Other emails in the mailbox are never read.</p><div class="table-wrap" id="k-inbox"></div></div>
     </div>
     <div class="pane" id="pane-learning"><div class="card"><h2>How much the system trusts each news source</h2><p class="small muted" style="margin-top:0">After every closed trade, the source that triggered it gains trust on a win and loses trust on a loss. Trust scales every new signal's score: 0.50 is neutral (×1.0), 0.70 boosts it to ×1.2, 0.30 cuts it to ×0.8.</p><div class="table-wrap" id="k-trust"></div></div></div>
     <div class="pane" id="pane-costs"><div class="card"><h2>Cost of running the system each day</h2><p class="small muted" style="margin-top:0">AI usage is the only real cost. GitHub Actions (scheduler), the Alpaca paper account, SEC data and Gmail are free.</p><div class="table-wrap" id="k-costs"></div></div></div>

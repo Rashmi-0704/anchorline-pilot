@@ -184,14 +184,18 @@ class Run:
             return
         s, _ = self.pilot_days()
         since = (min(s, self.today) - timedelta(days=3)).isoformat()
+        # Message-IDs are stored only as one-way hashes: the repo is public and the mailbox may be personal.
+        digest = lambda mid: hashlib.sha256(mid.encode()).hexdigest()[:16]
         processed = set(self.seen["emails"])
-        for m in mailbox.fetch_new(processed, since):
-            self.seen["emails"].append(m["message_id"])
+        for m in mailbox.fetch_new(processed, since, key=digest):
+            self.seen["emails"].append(digest(m["message_id"]))
+            if m["from"] != config.KARTHIK_EMAIL:
+                # Not from Karthik: never stored or shown (privacy). Only counted.
+                self.state["meta"]["other_emails_ignored"] = self.state["meta"].get("other_emails_ignored", 0) + 1
+                continue
             entry = {"t": clock.iso(self.now), "from": m["from"], "subject": m["subject"],
                      "received": m["date"], "excerpt": m["body"][:400]}
-            if m["from"] != config.KARTHIK_EMAIL:
-                entry.update(kind="ignored", action="Not from the authorised address; logged, no action taken.")
-            elif not m["auth_ok"]:
+            if not m["auth_ok"]:
                 entry.update(kind="ignored", action="Sender address matched but email authentication (SPF/DKIM) failed; possible spoof, no action taken.")
             else:
                 self._handle_karthik(m, entry)
