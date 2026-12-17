@@ -1,7 +1,7 @@
 {
  "meta": {
   "mode": "live",
-  "last_run": "2026-12-17T18:13:19Z",
+  "last_run": "2026-12-17T22:10:10Z",
   "last_run_status": "ok",
   "run_log": [
    {
@@ -95,6 +95,14 @@
      "news: 121 collected, 121 new and relevant, 0 filtered as noise"
     ],
     "errors": []
+   },
+   {
+    "t": "2026-12-17T22:10:10Z",
+    "status": "ok",
+    "notes": [
+     "entries: skipped (market closed)"
+    ],
+    "errors": []
    }
   ],
   "pilot_start": "2026-12-14",
@@ -102,7 +110,7 @@
   "target_trades": 20,
   "model": "gemini-flash-latest",
   "start_locked": true,
-  "market_open": true,
+  "market_open": false,
   "halted": false,
   "paused": false,
   "threshold": {
@@ -111,12 +119,12 @@
   }
  },
  "account": {
-  "equity": 99870.63,
+  "equity": 99901.35,
   "cash": 87128.71,
   "last_equity": 99783.37,
   "start_equity": 100000.0,
-  "buying_power": 186999.34,
-  "updated": "2026-12-17T18:13:19Z"
+  "buying_power": 187030.06,
+  "updated": "2026-12-17T22:10:10Z"
  },
  "equity_history": [
   {
@@ -148,6 +156,11 @@
    "t": "2026-12-17T18:13:19Z",
    "equity": 99870.63,
    "spy_equity": 101340.0
+  },
+  {
+   "t": "2026-12-17T22:10:10Z",
+   "equity": 99901.35,
+   "spy_equity": 101617.0
   }
  ],
  "spy_base": {
@@ -159,31 +172,31 @@
    "symbol": "ALL",
    "qty": 15,
    "avg_price": 250.97,
-   "price": 251.82,
-   "market_value": 3777.3,
+   "price": 251.97,
+   "market_value": 3779.55,
    "pct": 3.78,
-   "unrealized_pl": 12.75,
-   "unrealized_pl_pct": 0.34
+   "unrealized_pl": 15.0,
+   "unrealized_pl_pct": 0.4
   },
   {
    "symbol": "CTAS",
    "qty": 23,
    "avg_price": 221.437826,
-   "price": 225.06,
-   "market_value": 5176.38,
-   "pct": 5.18,
-   "unrealized_pl": 83.310002,
-   "unrealized_pl_pct": 1.64
+   "price": 226.83,
+   "market_value": 5217.09,
+   "pct": 5.22,
+   "unrealized_pl": 124.020002,
+   "unrealized_pl_pct": 2.44
   },
   {
    "symbol": "SNPS",
    "qty": 8,
    "avg_price": 474.63,
-   "price": 473.53,
-   "market_value": 3788.24,
-   "pct": 3.79,
-   "unrealized_pl": -8.8,
-   "unrealized_pl_pct": -0.23
+   "price": 472.0,
+   "market_value": 3776.0,
+   "pct": 3.78,
+   "unrealized_pl": -21.04,
+   "unrealized_pl_pct": -0.55
   }
  ],
  "trades": [
@@ -2756,7 +2769,7 @@
  },
  "last_news_check": "2026-12-17T18:13:19Z",
  "spy_compare": {
-  "price": 717.11,
-  "pct": 1.34
+  "price": 719.07,
+  "pct": 1.617
  }
 }
