@@ -1,7 +1,7 @@
 {
  "meta": {
   "mode": "live",
-  "last_run": "2026-12-16T21:32:08Z",
+  "last_run": "2026-12-17T01:55:51Z",
   "last_run_status": "ok",
   "run_log": [
    {
@@ -46,6 +46,15 @@
      "entries: skipped (market closed)"
     ],
     "errors": []
+   },
+   {
+    "t": "2026-12-17T01:55:51Z",
+    "status": "ok",
+    "notes": [
+     "closed: APP -3.98% (stop_loss); trust 0.50->0.40",
+     "entries: skipped (market closed)"
+    ],
+    "errors": []
    }
   ],
   "pilot_start": "2026-12-14",
@@ -67,7 +76,7 @@
   "last_equity": 100000.0,
   "start_equity": 100000.0,
   "buying_power": 199566.98,
-  "updated": "2026-12-16T21:32:08Z"
+  "updated": "2026-12-17T01:55:51Z"
  },
  "equity_history": [
   {
@@ -95,7 +104,7 @@
   {
    "id": "AL-001",
    "symbol": "APP",
-   "status": "open",
+   "status": "closed",
    "qty": 12,
    "size_pct": 5.45,
    "limit_price": 454.36,
@@ -130,7 +139,18 @@
    },
    "exit_by": "2026-12-18",
    "opened_at": "2026-12-16T15:17:04Z",
-   "opened_at_et": "2026-12-16T10:17-05:00"
+   "opened_at_et": "2026-12-16T10:17-05:00",
+   "exit_price": 434.9975,
+   "closed_at": "2026-12-16T15:41:02Z",
+   "closed_at_et": "2026-12-16T10:41-05:00",
+   "exit_reason": "stop_loss",
+   "pnl": -216.51,
+   "pnl_pct": -3.983,
+   "held_days": 1,
+   "trust_change": [
+    0.5,
+    0.4
+   ]
   }
  ],
  "signals": [
@@ -1077,7 +1097,22 @@
    ]
   }
  ],
- "trust": {},
+ "trust": {
+  "benzinga": {
+   "a": 2.0,
+   "b": 3.0,
+   "wins": 0,
+   "losses": 1,
+   "pnl": -3.983
+  },
+  "benzinga:acquisition_target": {
+   "a": 2.0,
+   "b": 3.0,
+   "wins": 0,
+   "losses": 1,
+   "pnl": -3.983
+  }
+ },
  "costs": {
   "2026-12-16": {
    "calls": 3,
