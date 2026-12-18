@@ -1,7 +1,7 @@
 {
  "meta": {
   "mode": "live",
-  "last_run": "2026-12-18T14:54:44Z",
+  "last_run": "2026-12-18T17:58:57Z",
   "last_run_status": "ok",
   "run_log": [
    {
@@ -129,6 +129,15 @@
      "order: buy 59 KKR limit 91.16 (score 0.70) on 'EU Regulator Clears Enilive's Acquisition of Harvest'"
     ],
     "errors": []
+   },
+   {
+    "t": "2026-12-18T17:58:57Z",
+    "status": "ok",
+    "notes": [
+     "filled: bought 59 KKR @ 91.01",
+     "entries: skipped (too close to the close for a new position)"
+    ],
+    "errors": []
    }
   ],
   "pilot_start": "2026-12-14",
@@ -145,12 +154,12 @@
   }
  },
  "account": {
-  "equity": 99967.37,
-  "cash": 87128.7,
+  "equity": 100062.18,
+  "cash": 81759.11,
   "last_equity": 99886.78,
   "start_equity": 100000.0,
-  "buying_power": 181717.62,
-  "updated": "2026-12-18T14:54:44Z"
+  "buying_power": 181821.29,
+  "updated": "2026-12-18T17:58:57Z"
  },
  "equity_history": [
   {
@@ -202,6 +211,11 @@
    "t": "2026-12-18T14:54:44Z",
    "equity": 99967.37,
    "spy_equity": 101585.0
+  },
+  {
+   "t": "2026-12-18T17:58:57Z",
+   "equity": 100062.18,
+   "spy_equity": 102551.0
   }
  ],
  "spy_base": {
@@ -213,31 +227,41 @@
    "symbol": "ALL",
    "qty": 15,
    "avg_price": 250.97,
-   "price": 255.97,
-   "market_value": 3839.55,
-   "pct": 3.84,
-   "unrealized_pl": 75.0,
-   "unrealized_pl_pct": 1.99
+   "price": 257.52,
+   "market_value": 3862.8,
+   "pct": 3.86,
+   "unrealized_pl": 98.25,
+   "unrealized_pl_pct": 2.61
   },
   {
    "symbol": "CTAS",
    "qty": 23,
    "avg_price": 221.437826,
-   "price": 223.6,
-   "market_value": 5142.8,
-   "pct": 5.14,
-   "unrealized_pl": 49.730002,
-   "unrealized_pl_pct": 0.98
+   "price": 226.235,
+   "market_value": 5203.405,
+   "pct": 5.2,
+   "unrealized_pl": 110.335002,
+   "unrealized_pl_pct": 2.17
+  },
+  {
+   "symbol": "KKR",
+   "qty": 59,
+   "avg_price": 91.01,
+   "price": 91.5,
+   "market_value": 5398.5,
+   "pct": 5.4,
+   "unrealized_pl": 28.91,
+   "unrealized_pl_pct": 0.54
   },
   {
    "symbol": "SNPS",
    "qty": 8,
    "avg_price": 474.63,
-   "price": 482.04,
-   "market_value": 3856.32,
-   "pct": 3.86,
-   "unrealized_pl": 59.28,
-   "unrealized_pl_pct": 1.56
+   "price": 479.795,
+   "market_value": 3838.36,
+   "pct": 3.84,
+   "unrealized_pl": 41.32,
+   "unrealized_pl_pct": 1.09
   }
  ],
  "trades": [
@@ -331,7 +355,7 @@
    "exit_by": "2026-12-21",
    "opened_at": "2026-12-17T16:28:35Z",
    "opened_at_et": "2026-12-17T11:28-05:00",
-   "last_price": 223.6
+   "last_price": 226.235
   },
   {
    "id": "AL-003",
@@ -372,7 +396,7 @@
    "exit_by": "2026-12-21",
    "opened_at": "2026-12-17T16:27:55Z",
    "opened_at_et": "2026-12-17T11:27-05:00",
-   "last_price": 482.04
+   "last_price": 479.795
   },
   {
    "id": "AL-004",
@@ -413,18 +437,18 @@
    "exit_by": "2026-12-21",
    "opened_at": "2026-12-17T16:27:56Z",
    "opened_at_et": "2026-12-17T11:27-05:00",
-   "last_price": 255.97
+   "last_price": 257.52
   },
   {
    "id": "AL-005",
    "symbol": "KKR",
-   "status": "pending",
+   "status": "open",
    "qty": 59,
-   "size_pct": 5.38,
+   "size_pct": 5.37,
    "limit_price": 91.16,
    "stop_price": 87.34,
    "take_profit_price": 98.26,
-   "entry_price": null,
+   "entry_price": 91.01,
    "client_order_id": "al-1218-KKR-c85b8087",
    "order_id": "39e17b9b-eda2-4d82-b791-a552708d3928",
    "created_at": "2026-12-18T14:54:44Z",
@@ -451,7 +475,10 @@
     "source_label": "Company news (Benzinga, via Alpaca)",
     "published_at": "2026-12-18T14:32:30Z"
    },
-   "exit_by": "2026-12-22"
+   "exit_by": "2026-12-22",
+   "opened_at": "2026-12-18T14:54:46Z",
+   "opened_at_et": "2026-12-18T09:54-05:00",
+   "last_price": 91.5
   }
  ],
  "signals": [
@@ -4073,7 +4100,7 @@
  },
  "last_news_check": "2026-12-18T14:54:44Z",
  "spy_compare": {
-  "price": 718.845,
-  "pct": 1.585
+  "price": 725.685,
+  "pct": 2.551
  }
 }
