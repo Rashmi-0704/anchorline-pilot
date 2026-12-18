@@ -1,7 +1,7 @@
 {
  "meta": {
   "mode": "live",
-  "last_run": "2026-12-17T22:10:10Z",
+  "last_run": "2026-12-18T01:24:38Z",
   "last_run_status": "ok",
   "run_log": [
    {
@@ -103,6 +103,14 @@
      "entries: skipped (market closed)"
     ],
     "errors": []
+   },
+   {
+    "t": "2026-12-18T01:24:38Z",
+    "status": "ok",
+    "notes": [
+     "entries: skipped (market closed)"
+    ],
+    "errors": []
    }
   ],
   "pilot_start": "2026-12-14",
@@ -119,12 +127,12 @@
   }
  },
  "account": {
-  "equity": 99901.35,
+  "equity": 99949.75,
   "cash": 87128.71,
   "last_equity": 99783.37,
   "start_equity": 100000.0,
-  "buying_power": 187030.06,
-  "updated": "2026-12-17T22:10:10Z"
+  "buying_power": 187078.46,
+  "updated": "2026-12-18T01:24:38Z"
  },
  "equity_history": [
   {
@@ -161,6 +169,11 @@
    "t": "2026-12-17T22:10:10Z",
    "equity": 99901.35,
    "spy_equity": 101617.0
+  },
+  {
+   "t": "2026-12-18T01:24:38Z",
+   "equity": 99949.75,
+   "spy_equity": 101617.0
   }
  ],
  "spy_base": {
@@ -182,21 +195,21 @@
    "symbol": "CTAS",
    "qty": 23,
    "avg_price": 221.437826,
-   "price": 226.83,
-   "market_value": 5217.09,
-   "pct": 5.22,
-   "unrealized_pl": 124.020002,
-   "unrealized_pl_pct": 2.44
+   "price": 228.59,
+   "market_value": 5257.57,
+   "pct": 5.26,
+   "unrealized_pl": 164.500002,
+   "unrealized_pl_pct": 3.23
   },
   {
    "symbol": "SNPS",
    "qty": 8,
    "avg_price": 474.63,
-   "price": 472.0,
-   "market_value": 3776.0,
-   "pct": 3.78,
-   "unrealized_pl": -21.04,
-   "unrealized_pl_pct": -0.55
+   "price": 472.99,
+   "market_value": 3783.92,
+   "pct": 3.79,
+   "unrealized_pl": -13.12,
+   "unrealized_pl_pct": -0.35
   }
  ],
  "trades": [
