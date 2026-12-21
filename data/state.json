@@ -1,7 +1,7 @@
 {
  "meta": {
   "mode": "live",
-  "last_run": "2026-12-21T01:09:48Z",
+  "last_run": "2026-12-21T08:45:23Z",
   "last_run_status": "ok",
   "run_log": [
    {
@@ -202,6 +202,14 @@
      "entries: skipped (outside the pilot window)"
     ],
     "errors": []
+   },
+   {
+    "t": "2026-12-21T08:45:23Z",
+    "status": "ok",
+    "notes": [
+     "entries: skipped (outside the pilot window)"
+    ],
+    "errors": []
    }
   ],
   "pilot_start": "2026-12-14",
@@ -218,12 +226,12 @@
   }
  },
  "account": {
-  "equity": 100058.7,
+  "equity": 99971.52,
   "cash": 81759.1,
   "last_equity": 100055.17,
   "start_equity": 100000.0,
-  "buying_power": 181817.8,
-  "updated": "2026-12-21T01:09:48Z"
+  "buying_power": 181730.62,
+  "updated": "2026-12-21T08:45:23Z"
  },
  "equity_history": [
   {
@@ -305,6 +313,11 @@
    "t": "2026-12-21T01:09:48Z",
    "equity": 100058.7,
    "spy_equity": 102763.0
+  },
+  {
+   "t": "2026-12-21T08:45:23Z",
+   "equity": 99971.52,
+   "spy_equity": 102763.0
   }
  ],
  "spy_base": {
@@ -326,11 +339,11 @@
    "symbol": "CTAS",
    "qty": 23,
    "avg_price": 221.437826,
-   "price": 224.4939,
-   "market_value": 5163.3597,
-   "pct": 5.16,
-   "unrealized_pl": 70.289702,
-   "unrealized_pl_pct": 1.38
+   "price": 220.234,
+   "market_value": 5065.382,
+   "pct": 5.07,
+   "unrealized_pl": -27.687998,
+   "unrealized_pl_pct": -0.54
   },
   {
    "symbol": "KKR",
@@ -346,11 +359,11 @@
    "symbol": "SNPS",
    "qty": 8,
    "avg_price": 474.63,
-   "price": 481.31,
-   "market_value": 3850.48,
-   "pct": 3.85,
-   "unrealized_pl": 53.44,
-   "unrealized_pl_pct": 1.41
+   "price": 482.66,
+   "market_value": 3861.28,
+   "pct": 3.86,
+   "unrealized_pl": 64.24,
+   "unrealized_pl_pct": 1.69
   }
  ],
  "trades": [
