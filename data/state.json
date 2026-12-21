@@ -1,7 +1,7 @@
 {
  "meta": {
   "mode": "live",
-  "last_run": "2026-12-21T18:51:18Z",
+  "last_run": "2026-12-21T21:27:06Z",
   "last_run_status": "ok",
   "run_log": [
    {
@@ -218,6 +218,14 @@
      "entries: skipped (outside the pilot window)"
     ],
     "errors": []
+   },
+   {
+    "t": "2026-12-21T21:27:06Z",
+    "status": "ok",
+    "notes": [
+     "entries: skipped (outside the pilot window)"
+    ],
+    "errors": []
    }
   ],
   "pilot_start": "2026-12-14",
@@ -225,7 +233,7 @@
   "target_trades": 20,
   "model": "gemini-flash-latest",
   "start_locked": true,
-  "market_open": true,
+  "market_open": false,
   "halted": false,
   "paused": false,
   "threshold": {
@@ -234,12 +242,12 @@
   }
  },
  "account": {
-  "equity": 100138.1,
+  "equity": 100069.91,
   "cash": 81759.1,
   "last_equity": 100055.17,
   "start_equity": 100000.0,
-  "buying_power": 181897.2,
-  "updated": "2026-12-21T18:51:18Z"
+  "buying_power": 181829.01,
+  "updated": "2026-12-21T21:27:06Z"
  },
  "equity_history": [
   {
@@ -331,6 +339,11 @@
    "t": "2026-12-21T18:51:18Z",
    "equity": 100138.1,
    "spy_equity": 103266.0
+  },
+  {
+   "t": "2026-12-21T21:27:06Z",
+   "equity": 100069.91,
+   "spy_equity": 103434.0
   }
  ],
  "spy_base": {
@@ -342,41 +355,41 @@
    "symbol": "ALL",
    "qty": 15,
    "avg_price": 250.97,
-   "price": 258.015,
-   "market_value": 3870.225,
+   "price": 257.79,
+   "market_value": 3866.85,
    "pct": 3.86,
-   "unrealized_pl": 105.675,
-   "unrealized_pl_pct": 2.81
+   "unrealized_pl": 102.3,
+   "unrealized_pl_pct": 2.72
   },
   {
    "symbol": "CTAS",
    "qty": 23,
    "avg_price": 221.437826,
-   "price": 223.995,
-   "market_value": 5151.885,
-   "pct": 5.14,
-   "unrealized_pl": 58.815002,
-   "unrealized_pl_pct": 1.16
+   "price": 223.06,
+   "market_value": 5130.38,
+   "pct": 5.13,
+   "unrealized_pl": 37.310002,
+   "unrealized_pl_pct": 0.73
   },
   {
    "symbol": "KKR",
    "qty": 59,
    "avg_price": 91.01,
-   "price": 93.51,
-   "market_value": 5517.09,
-   "pct": 5.51,
-   "unrealized_pl": 147.5,
-   "unrealized_pl_pct": 2.75
+   "price": 93.78,
+   "market_value": 5533.02,
+   "pct": 5.53,
+   "unrealized_pl": 163.43,
+   "unrealized_pl_pct": 3.04
   },
   {
    "symbol": "SNPS",
    "qty": 8,
    "avg_price": 474.63,
-   "price": 479.975,
-   "market_value": 3839.8,
-   "pct": 3.83,
-   "unrealized_pl": 42.76,
-   "unrealized_pl_pct": 1.13
+   "price": 472.57,
+   "market_value": 3780.56,
+   "pct": 3.78,
+   "unrealized_pl": -16.48,
+   "unrealized_pl_pct": -0.43
   }
  ],
  "trades": [
@@ -4215,7 +4228,7 @@
  },
  "last_news_check": "2026-12-18T14:54:44Z",
  "spy_compare": {
-  "price": 730.74,
-  "pct": 3.266
+  "price": 731.93,
+  "pct": 3.434
  }
 }
