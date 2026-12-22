@@ -1,7 +1,7 @@
 {
  "meta": {
   "mode": "live",
-  "last_run": "2026-12-22T11:22:35Z",
+  "last_run": "2026-12-22T19:10:38Z",
   "last_run_status": "ok",
   "run_log": [
    {
@@ -250,6 +250,17 @@
      "entries: skipped (outside the pilot window)"
     ],
     "errors": []
+   },
+   {
+    "t": "2026-12-22T19:10:38Z",
+    "status": "ok",
+    "notes": [
+     "exit: ALL (time_limit)",
+     "exit: CTAS (time_limit)",
+     "exit: SNPS (time_limit)",
+     "entries: skipped (outside the pilot window)"
+    ],
+    "errors": []
    }
   ],
   "pilot_start": "2026-12-14",
@@ -257,7 +268,7 @@
   "target_trades": 20,
   "model": "gemini-flash-latest",
   "start_locked": true,
-  "market_open": false,
+  "market_open": true,
   "halted": false,
   "paused": false,
   "threshold": {
@@ -266,12 +277,12 @@
   }
  },
  "account": {
-  "equity": 100097.36,
-  "cash": 81759.1,
+  "equity": 99656.46,
+  "cash": 86980.66,
   "last_equity": 100069.91,
   "start_equity": 100000.0,
-  "buying_power": 181856.46,
-  "updated": "2026-12-22T11:22:35Z"
+  "buying_power": 186637.12,
+  "updated": "2026-12-22T19:10:38Z"
  },
  "equity_history": [
   {
@@ -378,6 +389,11 @@
    "t": "2026-12-22T11:22:35Z",
    "equity": 100097.36,
    "spy_equity": 103434.0
+  },
+  {
+   "t": "2026-12-22T19:10:38Z",
+   "equity": 99656.46,
+   "spy_equity": 102843.0
   }
  ],
  "spy_base": {
@@ -386,44 +402,34 @@
  },
  "positions": [
   {
-   "symbol": "ALL",
-   "qty": 15,
-   "avg_price": 250.97,
-   "price": 257.79,
-   "market_value": 3866.85,
-   "pct": 3.86,
-   "unrealized_pl": 102.3,
-   "unrealized_pl_pct": 2.72
-  },
-  {
    "symbol": "CTAS",
-   "qty": 23,
+   "qty": 17,
    "avg_price": 221.437826,
-   "price": 226.0,
-   "market_value": 5198.0,
-   "pct": 5.19,
-   "unrealized_pl": 104.930002,
-   "unrealized_pl_pct": 2.06
+   "price": 224.0015,
+   "market_value": 3808.0255,
+   "pct": 3.82,
+   "unrealized_pl": 43.582458,
+   "unrealized_pl_pct": 1.16
   },
   {
    "symbol": "KKR",
    "qty": 59,
    "avg_price": 91.01,
-   "price": 93.99,
-   "market_value": 5545.41,
-   "pct": 5.54,
-   "unrealized_pl": 175.82,
-   "unrealized_pl_pct": 3.27
+   "price": 92.35,
+   "market_value": 5448.65,
+   "pct": 5.47,
+   "unrealized_pl": 79.06,
+   "unrealized_pl_pct": 1.47
   },
   {
    "symbol": "SNPS",
    "qty": 8,
    "avg_price": 474.63,
-   "price": 466.0,
-   "market_value": 3728.0,
-   "pct": 3.72,
-   "unrealized_pl": -69.04,
-   "unrealized_pl_pct": -1.82
+   "price": 427.39,
+   "market_value": 3419.12,
+   "pct": 3.43,
+   "unrealized_pl": -377.92,
+   "unrealized_pl_pct": -9.95
   }
  ],
  "trades": [
@@ -517,7 +523,8 @@
    "exit_by": "2026-12-21",
    "opened_at": "2026-12-17T16:28:35Z",
    "opened_at_et": "2026-12-17T11:28-05:00",
-   "last_price": 223.995
+   "last_price": 224.0015,
+   "exit_requested": "time_limit"
   },
   {
    "id": "AL-003",
@@ -558,7 +565,8 @@
    "exit_by": "2026-12-21",
    "opened_at": "2026-12-17T16:27:55Z",
    "opened_at_et": "2026-12-17T11:27-05:00",
-   "last_price": 479.975
+   "last_price": 427.39,
+   "exit_requested": "time_limit"
   },
   {
    "id": "AL-004",
@@ -599,7 +607,8 @@
    "exit_by": "2026-12-21",
    "opened_at": "2026-12-17T16:27:56Z",
    "opened_at_et": "2026-12-17T11:27-05:00",
-   "last_price": 258.015
+   "last_price": 258.605,
+   "exit_requested": "time_limit"
   },
   {
    "id": "AL-005",
@@ -640,7 +649,7 @@
    "exit_by": "2026-12-22",
    "opened_at": "2026-12-18T14:54:46Z",
    "opened_at_et": "2026-12-18T09:54-05:00",
-   "last_price": 93.51
+   "last_price": 92.35
   }
  ],
  "signals": [
@@ -4262,7 +4271,7 @@
  },
  "last_news_check": "2026-12-18T14:54:44Z",
  "spy_compare": {
-  "price": 731.93,
-  "pct": 3.434
+  "price": 727.75,
+  "pct": 2.843
  }
 }
