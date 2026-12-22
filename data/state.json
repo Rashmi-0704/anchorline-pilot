@@ -1,7 +1,7 @@
 {
  "meta": {
   "mode": "live",
-  "last_run": "2026-12-22T03:15:24Z",
+  "last_run": "2026-12-22T11:22:35Z",
   "last_run_status": "ok",
   "run_log": [
    {
@@ -242,6 +242,14 @@
      "entries: skipped (outside the pilot window)"
     ],
     "errors": []
+   },
+   {
+    "t": "2026-12-22T11:22:35Z",
+    "status": "ok",
+    "notes": [
+     "entries: skipped (outside the pilot window)"
+    ],
+    "errors": []
    }
   ],
   "pilot_start": "2026-12-14",
@@ -258,12 +266,12 @@
   }
  },
  "account": {
-  "equity": 100049.35,
+  "equity": 100097.36,
   "cash": 81759.1,
-  "last_equity": 100055.17,
+  "last_equity": 100069.91,
   "start_equity": 100000.0,
-  "buying_power": 181808.45,
-  "updated": "2026-12-22T03:15:24Z"
+  "buying_power": 181856.46,
+  "updated": "2026-12-22T11:22:35Z"
  },
  "equity_history": [
   {
@@ -365,6 +373,11 @@
    "t": "2026-12-22T02:49:41Z",
    "equity": 100049.35,
    "spy_equity": 103434.0
+  },
+  {
+   "t": "2026-12-22T11:22:35Z",
+   "equity": 100097.36,
+   "spy_equity": 103434.0
   }
  ],
  "spy_base": {
@@ -386,31 +399,31 @@
    "symbol": "CTAS",
    "qty": 23,
    "avg_price": 221.437826,
-   "price": 223.06,
-   "market_value": 5130.38,
-   "pct": 5.13,
-   "unrealized_pl": 37.310002,
-   "unrealized_pl_pct": 0.73
+   "price": 226.0,
+   "market_value": 5198.0,
+   "pct": 5.19,
+   "unrealized_pl": 104.930002,
+   "unrealized_pl_pct": 2.06
   },
   {
    "symbol": "KKR",
    "qty": 59,
    "avg_price": 91.01,
-   "price": 93.78,
-   "market_value": 5533.02,
-   "pct": 5.53,
-   "unrealized_pl": 163.43,
-   "unrealized_pl_pct": 3.04
+   "price": 93.99,
+   "market_value": 5545.41,
+   "pct": 5.54,
+   "unrealized_pl": 175.82,
+   "unrealized_pl_pct": 3.27
   },
   {
    "symbol": "SNPS",
    "qty": 8,
    "avg_price": 474.63,
-   "price": 470.0,
-   "market_value": 3760.0,
-   "pct": 3.76,
-   "unrealized_pl": -37.04,
-   "unrealized_pl_pct": -0.97
+   "price": 466.0,
+   "market_value": 3728.0,
+   "pct": 3.72,
+   "unrealized_pl": -69.04,
+   "unrealized_pl_pct": -1.82
   }
  ],
  "trades": [
