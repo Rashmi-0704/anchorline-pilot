@@ -1,7 +1,7 @@
 {
  "meta": {
   "mode": "live",
-  "last_run": "2026-12-21T21:27:06Z",
+  "last_run": "2026-12-22T02:49:41Z",
   "last_run_status": "ok",
   "run_log": [
    {
@@ -226,6 +226,14 @@
      "entries: skipped (outside the pilot window)"
     ],
     "errors": []
+   },
+   {
+    "t": "2026-12-22T02:49:41Z",
+    "status": "ok",
+    "notes": [
+     "entries: skipped (outside the pilot window)"
+    ],
+    "errors": []
    }
   ],
   "pilot_start": "2026-12-14",
@@ -242,12 +250,12 @@
   }
  },
  "account": {
-  "equity": 100069.91,
+  "equity": 100049.35,
   "cash": 81759.1,
   "last_equity": 100055.17,
   "start_equity": 100000.0,
-  "buying_power": 181829.01,
-  "updated": "2026-12-21T21:27:06Z"
+  "buying_power": 181808.45,
+  "updated": "2026-12-22T02:49:41Z"
  },
  "equity_history": [
   {
@@ -344,6 +352,11 @@
    "t": "2026-12-21T21:27:06Z",
    "equity": 100069.91,
    "spy_equity": 103434.0
+  },
+  {
+   "t": "2026-12-22T02:49:41Z",
+   "equity": 100049.35,
+   "spy_equity": 103434.0
   }
  ],
  "spy_base": {
@@ -385,11 +398,11 @@
    "symbol": "SNPS",
    "qty": 8,
    "avg_price": 474.63,
-   "price": 472.57,
-   "market_value": 3780.56,
-   "pct": 3.78,
-   "unrealized_pl": -16.48,
-   "unrealized_pl_pct": -0.43
+   "price": 470.0,
+   "market_value": 3760.0,
+   "pct": 3.76,
+   "unrealized_pl": -37.04,
+   "unrealized_pl_pct": -0.97
   }
  ],
  "trades": [
