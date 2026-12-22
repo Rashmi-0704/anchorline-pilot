@@ -1,7 +1,7 @@
 {
  "meta": {
   "mode": "live",
-  "last_run": "2026-12-22T19:10:38Z",
+  "last_run": "2026-12-22T19:49:33Z",
   "last_run_status": "ok",
   "run_log": [
    {
@@ -261,6 +261,17 @@
      "entries: skipped (outside the pilot window)"
     ],
     "errors": []
+   },
+   {
+    "t": "2026-12-22T19:49:33Z",
+    "status": "ok",
+    "notes": [
+     "closed: CTAS +1.09% (time_limit); trust 0.40->0.52",
+     "closed: SNPS -9.99% (time_limit); trust 0.50->0.42",
+     "closed: ALL +3.02% (time_limit); trust 0.42->0.50",
+     "entries: skipped (outside the pilot window)"
+    ],
+    "errors": []
    }
   ],
   "pilot_start": "2026-12-14",
@@ -277,12 +288,12 @@
   }
  },
  "account": {
-  "equity": 99656.46,
-  "cash": 86980.66,
+  "equity": 99653.28,
+  "cash": 94204.04,
   "last_equity": 100069.91,
   "start_equity": 100000.0,
-  "buying_power": 186637.12,
-  "updated": "2026-12-22T19:10:38Z"
+  "buying_power": 193857.32,
+  "updated": "2026-12-22T19:49:33Z"
  },
  "equity_history": [
   {
@@ -394,6 +405,11 @@
    "t": "2026-12-22T19:10:38Z",
    "equity": 99656.46,
    "spy_equity": 102843.0
+  },
+  {
+   "t": "2026-12-22T19:49:33Z",
+   "equity": 99653.28,
+   "spy_equity": 102808.0
   }
  ],
  "spy_base": {
@@ -402,34 +418,14 @@
  },
  "positions": [
   {
-   "symbol": "CTAS",
-   "qty": 17,
-   "avg_price": 221.437826,
-   "price": 224.0015,
-   "market_value": 3808.0255,
-   "pct": 3.82,
-   "unrealized_pl": 43.582458,
-   "unrealized_pl_pct": 1.16
-  },
-  {
    "symbol": "KKR",
    "qty": 59,
    "avg_price": 91.01,
-   "price": 92.35,
-   "market_value": 5448.65,
+   "price": 92.36,
+   "market_value": 5449.24,
    "pct": 5.47,
-   "unrealized_pl": 79.06,
-   "unrealized_pl_pct": 1.47
-  },
-  {
-   "symbol": "SNPS",
-   "qty": 8,
-   "avg_price": 474.63,
-   "price": 427.39,
-   "market_value": 3419.12,
-   "pct": 3.43,
-   "unrealized_pl": -377.92,
-   "unrealized_pl_pct": -9.95
+   "unrealized_pl": 79.65,
+   "unrealized_pl_pct": 1.48
   }
  ],
  "trades": [
@@ -487,7 +483,7 @@
   {
    "id": "AL-002",
    "symbol": "CTAS",
-   "status": "open",
+   "status": "closed",
    "qty": 23,
    "size_pct": 5.1,
    "limit_price": 221.59,
@@ -524,12 +520,22 @@
    "opened_at": "2026-12-17T16:28:35Z",
    "opened_at_et": "2026-12-17T11:28-05:00",
    "last_price": 224.0015,
-   "exit_requested": "time_limit"
+   "exit_price": 223.86,
+   "closed_at": "2026-12-22T19:10:45Z",
+   "closed_at_et": "2026-12-22T14:10-05:00",
+   "exit_reason": "time_limit",
+   "pnl": 55.71,
+   "pnl_pct": 1.094,
+   "held_days": 4,
+   "trust_change": [
+    0.4,
+    0.517
+   ]
   },
   {
    "id": "AL-003",
    "symbol": "SNPS",
-   "status": "open",
+   "status": "closed",
    "qty": 8,
    "size_pct": 3.8,
    "limit_price": 475.3,
@@ -566,12 +572,22 @@
    "opened_at": "2026-12-17T16:27:55Z",
    "opened_at_et": "2026-12-17T11:27-05:00",
    "last_price": 427.39,
-   "exit_requested": "time_limit"
+   "exit_price": 427.22,
+   "closed_at": "2026-12-22T19:10:47Z",
+   "closed_at_et": "2026-12-22T14:10-05:00",
+   "exit_reason": "time_limit",
+   "pnl": -379.28,
+   "pnl_pct": -9.989,
+   "held_days": 4,
+   "trust_change": [
+    0.5,
+    0.424
+   ]
   },
   {
    "id": "AL-004",
    "symbol": "ALL",
-   "status": "open",
+   "status": "closed",
    "qty": 15,
    "size_pct": 3.77,
    "limit_price": 251.48,
@@ -608,7 +624,17 @@
    "opened_at": "2026-12-17T16:27:56Z",
    "opened_at_et": "2026-12-17T11:27-05:00",
    "last_price": 258.605,
-   "exit_requested": "time_limit"
+   "exit_price": 258.56,
+   "closed_at": "2026-12-22T19:10:42Z",
+   "closed_at_et": "2026-12-22T14:10-05:00",
+   "exit_reason": "time_limit",
+   "pnl": 113.85,
+   "pnl_pct": 3.024,
+   "held_days": 4,
+   "trust_change": [
+    0.424,
+    0.5
+   ]
   },
   {
    "id": "AL-005",
@@ -649,7 +675,7 @@
    "exit_by": "2026-12-22",
    "opened_at": "2026-12-18T14:54:46Z",
    "opened_at_et": "2026-12-18T09:54-05:00",
-   "last_price": 92.35
+   "last_price": 92.36
   }
  ],
  "signals": [
@@ -4133,11 +4159,11 @@
  ],
  "trust": {
   "benzinga": {
-   "a": 2.0,
-   "b": 3.0,
-   "wins": 0,
-   "losses": 1,
-   "pnl": -3.983
+   "a": 4.0,
+   "b": 4.0,
+   "wins": 2,
+   "losses": 2,
+   "pnl": -9.854
   },
   "benzinga:acquisition_target": {
    "a": 2.0,
@@ -4145,6 +4171,20 @@
    "wins": 0,
    "losses": 1,
    "pnl": -3.983
+  },
+  "benzinga:guidance_raise": {
+   "a": 3.0,
+   "b": 2.0,
+   "wins": 1,
+   "losses": 0,
+   "pnl": 1.094
+  },
+  "benzinga:buyback_or_dividend": {
+   "a": 3.0,
+   "b": 3.0,
+   "wins": 1,
+   "losses": 1,
+   "pnl": -6.965
   }
  },
  "costs": {
@@ -4271,7 +4311,7 @@
  },
  "last_news_check": "2026-12-18T14:54:44Z",
  "spy_compare": {
-  "price": 727.75,
-  "pct": 2.843
+  "price": 727.5,
+  "pct": 2.808
  }
 }
