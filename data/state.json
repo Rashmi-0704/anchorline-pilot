@@ -1,7 +1,7 @@
 {
  "meta": {
   "mode": "live",
-  "last_run": "2026-12-23T09:48:40Z",
+  "last_run": "2026-12-23T17:11:25Z",
   "last_run_status": "ok",
   "run_log": [
    {
@@ -296,6 +296,15 @@
      "entries: skipped (outside the pilot window)"
     ],
     "errors": []
+   },
+   {
+    "t": "2026-12-23T17:11:25Z",
+    "status": "ok",
+    "notes": [
+     "exit: KKR (time_limit)",
+     "entries: skipped (outside the pilot window)"
+    ],
+    "errors": []
    }
   ],
   "pilot_start": "2026-12-14",
@@ -303,7 +312,7 @@
   "target_trades": 20,
   "model": "gemini-flash-latest",
   "start_locked": true,
-  "market_open": false,
+  "market_open": true,
   "halted": false,
   "paused": false,
   "threshold": {
@@ -312,12 +321,12 @@
   }
  },
  "account": {
-  "equity": 99667.17,
+  "equity": 99659.21,
   "cash": 94203.77,
   "last_equity": 99667.17,
   "start_equity": 100000.0,
-  "buying_power": 193870.94,
-  "updated": "2026-12-23T09:48:40Z"
+  "buying_power": 193862.98,
+  "updated": "2026-12-23T17:11:25Z"
  },
  "equity_history": [
   {
@@ -444,6 +453,11 @@
    "t": "2026-12-23T09:48:40Z",
    "equity": 99667.17,
    "spy_equity": 102966.0
+  },
+  {
+   "t": "2026-12-23T17:11:25Z",
+   "equity": 99659.21,
+   "spy_equity": 103191.0
   }
  ],
  "spy_base": {
@@ -455,11 +469,11 @@
    "symbol": "KKR",
    "qty": 59,
    "avg_price": 91.01,
-   "price": 92.6,
-   "market_value": 5463.4,
-   "pct": 5.48,
-   "unrealized_pl": 93.81,
-   "unrealized_pl_pct": 1.75
+   "price": 92.465,
+   "market_value": 5455.435,
+   "pct": 5.47,
+   "unrealized_pl": 85.845,
+   "unrealized_pl_pct": 1.6
   }
  ],
  "trades": [
@@ -709,7 +723,8 @@
    "exit_by": "2026-12-22",
    "opened_at": "2026-12-18T14:54:46Z",
    "opened_at_et": "2026-12-18T09:54-05:00",
-   "last_price": 92.36
+   "last_price": 92.42,
+   "exit_requested": "time_limit"
   }
  ],
  "signals": [
@@ -4345,7 +4360,7 @@
  },
  "last_news_check": "2026-12-18T14:54:44Z",
  "spy_compare": {
-  "price": 728.62,
-  "pct": 2.966
+  "price": 730.21,
+  "pct": 3.191
  }
 }
