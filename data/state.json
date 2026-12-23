@@ -1,7 +1,7 @@
 {
  "meta": {
   "mode": "live",
-  "last_run": "2026-12-23T17:11:25Z",
+  "last_run": "2026-12-23T19:27:41Z",
   "last_run_status": "ok",
   "run_log": [
    {
@@ -305,6 +305,15 @@
      "entries: skipped (outside the pilot window)"
     ],
     "errors": []
+   },
+   {
+    "t": "2026-12-23T19:27:41Z",
+    "status": "ok",
+    "notes": [
+     "closed: KKR +1.56% (time_limit); trust 0.50->0.56",
+     "entries: skipped (outside the pilot window)"
+    ],
+    "errors": []
    }
   ],
   "pilot_start": "2026-12-14",
@@ -321,12 +330,12 @@
   }
  },
  "account": {
-  "equity": 99659.21,
-  "cash": 94203.77,
+  "equity": 99657.14,
+  "cash": 99657.14,
   "last_equity": 99667.17,
   "start_equity": 100000.0,
-  "buying_power": 193862.98,
-  "updated": "2026-12-23T17:11:25Z"
+  "buying_power": 199314.28,
+  "updated": "2026-12-23T19:27:41Z"
  },
  "equity_history": [
   {
@@ -458,24 +467,18 @@
    "t": "2026-12-23T17:11:25Z",
    "equity": 99659.21,
    "spy_equity": 103191.0
+  },
+  {
+   "t": "2026-12-23T19:27:41Z",
+   "equity": 99657.14,
+   "spy_equity": 103518.0
   }
  ],
  "spy_base": {
   "price": 707.63,
   "date": "2026-12-14"
  },
- "positions": [
-  {
-   "symbol": "KKR",
-   "qty": 59,
-   "avg_price": 91.01,
-   "price": 92.465,
-   "market_value": 5455.435,
-   "pct": 5.47,
-   "unrealized_pl": 85.845,
-   "unrealized_pl_pct": 1.6
-  }
- ],
+ "positions": [],
  "trades": [
   {
    "id": "AL-001",
@@ -687,7 +690,7 @@
   {
    "id": "AL-005",
    "symbol": "KKR",
-   "status": "open",
+   "status": "closed",
    "qty": 59,
    "size_pct": 5.37,
    "limit_price": 91.16,
@@ -724,7 +727,17 @@
    "opened_at": "2026-12-18T14:54:46Z",
    "opened_at_et": "2026-12-18T09:54-05:00",
    "last_price": 92.42,
-   "exit_requested": "time_limit"
+   "exit_price": 92.43,
+   "closed_at": "2026-12-23T17:11:29Z",
+   "closed_at_et": "2026-12-23T12:11-05:00",
+   "exit_reason": "time_limit",
+   "pnl": 83.78,
+   "pnl_pct": 1.56,
+   "held_days": 4,
+   "trust_change": [
+    0.5,
+    0.563
+   ]
   }
  ],
  "signals": [
@@ -4208,11 +4221,11 @@
  ],
  "trust": {
   "benzinga": {
-   "a": 4.0,
+   "a": 5.0,
    "b": 4.0,
-   "wins": 2,
+   "wins": 3,
    "losses": 2,
-   "pnl": -9.854
+   "pnl": -8.294
   },
   "benzinga:acquisition_target": {
    "a": 2.0,
@@ -4234,6 +4247,13 @@
    "wins": 1,
    "losses": 1,
    "pnl": -6.965
+  },
+  "benzinga:regulatory_approval": {
+   "a": 3.0,
+   "b": 2.0,
+   "wins": 1,
+   "losses": 0,
+   "pnl": 1.56
   }
  },
  "costs": {
@@ -4360,7 +4380,7 @@
  },
  "last_news_check": "2026-12-18T14:54:44Z",
  "spy_compare": {
-  "price": 730.21,
-  "pct": 3.191
+  "price": 732.525,
+  "pct": 3.518
  }
 }
