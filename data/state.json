@@ -1,7 +1,7 @@
 {
  "meta": {
   "mode": "live",
-  "last_run": "2026-12-23T02:08:52Z",
+  "last_run": "2026-12-23T09:48:40Z",
   "last_run_status": "ok",
   "run_log": [
    {
@@ -288,6 +288,14 @@
      "entries: skipped (outside the pilot window)"
     ],
     "errors": []
+   },
+   {
+    "t": "2026-12-23T09:48:40Z",
+    "status": "ok",
+    "notes": [
+     "entries: skipped (outside the pilot window)"
+    ],
+    "errors": []
    }
   ],
   "pilot_start": "2026-12-14",
@@ -304,12 +312,12 @@
   }
  },
  "account": {
-  "equity": 99667.44,
-  "cash": 94204.04,
-  "last_equity": 100069.91,
+  "equity": 99667.17,
+  "cash": 94203.77,
+  "last_equity": 99667.17,
   "start_equity": 100000.0,
-  "buying_power": 193871.48,
-  "updated": "2026-12-23T02:08:52Z"
+  "buying_power": 193870.94,
+  "updated": "2026-12-23T09:48:40Z"
  },
  "equity_history": [
   {
@@ -430,6 +438,11 @@
   {
    "t": "2026-12-23T00:11:06Z",
    "equity": 99667.44,
+   "spy_equity": 102966.0
+  },
+  {
+   "t": "2026-12-23T09:48:40Z",
+   "equity": 99667.17,
    "spy_equity": 102966.0
   }
  ],
