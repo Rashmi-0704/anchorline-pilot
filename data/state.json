@@ -1,7 +1,7 @@
 {
  "meta": {
   "mode": "live",
-  "last_run": "2026-12-24T17:13:40Z",
+  "last_run": "2026-12-24T19:24:59Z",
   "last_run_status": "ok",
   "run_log": [
    {
@@ -346,6 +346,14 @@
      "entries: skipped (outside the pilot window)"
     ],
     "errors": []
+   },
+   {
+    "t": "2026-12-24T19:24:59Z",
+    "status": "ok",
+    "notes": [
+     "entries: skipped (outside the pilot window)"
+    ],
+    "errors": []
    }
   ],
   "pilot_start": "2026-12-14",
@@ -353,7 +361,7 @@
   "target_trades": 20,
   "model": "gemini-flash-latest",
   "start_locked": true,
-  "market_open": true,
+  "market_open": false,
   "halted": false,
   "paused": false,
   "threshold": {
@@ -367,7 +375,7 @@
   "last_equity": 99657.01,
   "start_equity": 100000.0,
   "buying_power": 199314.02,
-  "updated": "2026-12-24T17:13:40Z"
+  "updated": "2026-12-24T19:24:59Z"
  },
  "equity_history": [
   {
@@ -4422,7 +4430,7 @@
  },
  "last_news_check": "2026-12-18T14:54:44Z",
  "spy_compare": {
-  "price": 739.69,
-  "pct": 4.531
+  "price": 740.08,
+  "pct": 4.586
  }
 }
